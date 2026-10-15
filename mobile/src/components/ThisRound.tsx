@@ -10,7 +10,7 @@ import {
   type CurrentRoundResponse,
 } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
-import { Card, ErrorText, Field, NON_CUSTODIAL_NOTICE, PrimaryButton, SectionLabel } from "./Ui";
+import { Card, ErrorText, Field, NON_CUSTODIAL_NOTICE, PrimaryButton, SectionLabel } from "./Legacy";
 import { colors, light } from "../theme/colors";
 
 const STATUS_LABEL: Record<ContributionStatus, string> = {

@@ -1,4 +1,8 @@
-import { Bell, Home, Plus, User, Users } from "lucide-react-native";
+import Bell from "lucide-react-native/icons/bell";
+import Home from "lucide-react-native/icons/house";
+import Plus from "lucide-react-native/icons/plus";
+import User from "lucide-react-native/icons/user";
+import Users from "lucide-react-native/icons/users";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../../theme/colors";

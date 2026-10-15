@@ -1,4 +1,4 @@
-import { Undo2 } from "lucide-react-native";
+import Undo2 from "lucide-react-native/icons/undo-2";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import type { ContributionStatus } from "../../api/groups.api";

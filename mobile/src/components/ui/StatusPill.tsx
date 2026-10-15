@@ -1,4 +1,8 @@
-import { Check, CircleAlert, CircleMinus, Clock, RotateCw } from "lucide-react-native";
+import Check from "lucide-react-native/icons/check";
+import CircleAlert from "lucide-react-native/icons/circle-alert";
+import CircleMinus from "lucide-react-native/icons/circle-minus";
+import Clock from "lucide-react-native/icons/clock";
+import RotateCw from "lucide-react-native/icons/rotate-cw";
 import { View } from "react-native";
 import type { ContributionStatus } from "../../api/groups.api";
 import { useTheme, type TokenName } from "../../theme/colors";

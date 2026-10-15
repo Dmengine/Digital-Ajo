@@ -11,6 +11,7 @@ import { LoginScreen } from "./src/screens/LoginScreen";
 import { RegisterScreen } from "./src/screens/RegisterScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { GroupsScreen } from "./src/screens/GroupsScreen";
+import { CreateGroupScreen } from "./src/screens/CreateGroupScreen";
 import { GroupDetailScreen } from "./src/screens/GroupDetailScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { colors, light } from "./src/theme/colors";
@@ -129,12 +130,14 @@ function AppStack({ onLogout }: { onLogout: () => void }) {
         {({ navigation }) => (
           <DashboardScreen
             onOpenGroups={() => navigation.navigate("Groups")}
+            onCreateGroup={() => navigation.navigate("CreateGroup")}
             onOpenGroup={(groupId, groupName) => navigation.navigate("GroupDetail", { groupId, groupName })}
             onOpenProfile={() => navigation.navigate("Profile")}
           />
         )}
       </Stack.Screen>
       <Stack.Screen name="Groups" component={GroupsScreen} />
+      <Stack.Screen name="CreateGroup" component={CreateGroupScreen} options={{ headerShown: false }} />
       <Stack.Screen
         name="GroupDetail"
         component={GroupDetailScreen}

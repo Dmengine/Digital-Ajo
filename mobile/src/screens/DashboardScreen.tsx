@@ -4,7 +4,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { browseGroups, type GroupSummary } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
 import { useAuth } from "../store/AuthContext";
-import { Card, NonCustodialNotice } from "../components/Ui";
+import { Card, NonCustodialNotice } from "../components/Legacy";
 import { colors, light } from "../theme/colors";
 
 const formatMoney = (value: number) => `₦${Number(value || 0).toLocaleString()}`;
@@ -41,10 +41,12 @@ function QuickAction({ icon, label, onPress }: { icon: string; label: string; on
 
 export function DashboardScreen({
   onOpenGroups,
+  onCreateGroup,
   onOpenGroup,
   onOpenProfile,
 }: {
   onOpenGroups: () => void;
+  onCreateGroup: () => void;
   onOpenGroup: (groupId: string, groupName?: string) => void;
   onOpenProfile: () => void;
 }) {
@@ -133,6 +135,7 @@ export function DashboardScreen({
 
       {/* Quick Actions */}
       <View style={{ flexDirection: "row", gap: 8 }}>
+        <QuickAction icon="＋" label="New group" onPress={onCreateGroup} />
         <QuickAction icon="👥" label="Groups" onPress={onOpenGroups} />
         <QuickAction icon="✔" label="Details" onPress={onOpenProfile} />
       </View>

@@ -1,5 +1,6 @@
 import * as Clipboard from "expo-clipboard";
-import { Copy, ShieldCheck } from "lucide-react-native";
+import Copy from "lucide-react-native/icons/copy";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { fonts } from "../../theme/fonts";

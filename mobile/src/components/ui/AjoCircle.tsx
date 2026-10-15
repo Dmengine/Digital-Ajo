@@ -1,4 +1,4 @@
-import { Check } from "lucide-react-native";
+import Check from "lucide-react-native/icons/check";
 import { View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { useTheme } from "../../theme/colors";

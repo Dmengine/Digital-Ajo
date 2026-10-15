@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { Card, Eyebrow, PrimaryButton, Screen, Subtitle, Title } from "../components/Ui";
+import { Card, Eyebrow, PrimaryButton, Screen, Subtitle, Title } from "../components/Legacy";
 import { colors, light } from "../theme/colors";
 
 const slides = [

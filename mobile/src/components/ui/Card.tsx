@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
-import { CircleAlert, ShieldCheck } from "lucide-react-native";
+import CircleAlert from "lucide-react-native/icons/circle-alert";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
 import { useTheme } from "../../theme/colors";
 import { T } from "./Text";
 

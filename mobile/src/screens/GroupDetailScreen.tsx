@@ -15,7 +15,7 @@ import {
 } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
 import { getSocketBaseUrl } from "../api/client";
-import { Card, ErrorText, Eyebrow, PrimaryButton, Screen, SectionLabel, Subtitle, Title } from "../components/Ui";
+import { Card, ErrorText, Eyebrow, PrimaryButton, Screen, SectionLabel, Subtitle, Title } from "../components/Legacy";
 import { useAuth } from "../store/AuthContext";
 import { ThisRound } from "../components/ThisRound";
 import { colors, light } from "../theme/colors";

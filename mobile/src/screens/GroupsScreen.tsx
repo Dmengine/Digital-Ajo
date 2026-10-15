@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { browseGroups, joinGroup, type GroupSummary } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
-import { Card, ErrorText, Screen } from "../components/Ui";
+import { Card, ErrorText, Screen } from "../components/Legacy";
 import { colors } from "../theme/colors";
 import type { RootStackParamList } from "../navigation/types";
 
@@ -51,6 +51,14 @@ export function GroupsScreen({ navigation }: Props) {
           <Text style={{ fontSize: 10, fontWeight: "600", textTransform: "uppercase", letterSpacing: 1.6, color: colors.muted }}>Contribution Circles</Text>
           <Text style={{ fontSize: 28, fontWeight: "900", color: colors.text, letterSpacing: -0.5 }}>Join A Circle</Text>
         </View>
+
+        <Pressable
+          onPress={() => navigation.navigate("CreateGroup")}
+          accessibilityRole="button"
+          style={({ pressed }) => ({ height: 54, borderRadius: 14, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.85 : 1 })}
+        >
+          <Text style={{ fontSize: 16, fontWeight: "700", color: colors.inkOnBrand }}>Create a group</Text>
+        </Pressable>
 
         {/* Join via Code Hero Card */}
         <Card style={{ padding: 18, gap: 12 }}>
