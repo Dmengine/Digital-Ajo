@@ -1,7 +1,7 @@
 import React from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../theme/colors";
+import { colors, light } from "../theme/colors";
 
 export function Screen({ children }: { children: React.ReactNode }) {
   return (
@@ -103,8 +103,8 @@ export function NonCustodialNotice() {
         padding: 14,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: "rgba(64,229,108,0.25)",
-        backgroundColor: "rgba(64,229,108,0.06)",
+        borderColor: light["ok-soft"],
+        backgroundColor: light["ok-soft"],
       }}
     >
       <Text style={{ color: colors.accent, fontWeight: "900" }}>₦</Text>
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     height: 210,
     top: 96,
     right: -72,
-    backgroundColor: "rgba(64,229,108,0.10)",
+    backgroundColor: light["ok-soft"],
   },
   grid: {
     ...StyleSheet.absoluteFill,
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.panel,
     borderRadius: 24,
     padding: 18,
-    shadowColor: "#4b4454",
+    shadowColor: light.ink,
     shadowOpacity: 0.22,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 12 },

@@ -18,7 +18,7 @@ import { getSocketBaseUrl } from "../api/client";
 import { Card, ErrorText, Eyebrow, PrimaryButton, Screen, SectionLabel, Subtitle, Title } from "../components/Ui";
 import { useAuth } from "../store/AuthContext";
 import { ThisRound } from "../components/ThisRound";
-import { colors } from "../theme/colors";
+import { colors, light } from "../theme/colors";
 import type { RootStackParamList } from "../navigation/types";
 
 type Props = NativeStackScreenProps<RootStackParamList, "GroupDetail">;
@@ -31,13 +31,13 @@ function getSenderName(sender: GroupMessage["sender"]) {
 function badgeColor(groupType: GroupDetail["groupType"]) {
   switch (groupType) {
     case "low":
-      return { backgroundColor: "rgba(73,161,255,0.16)", textColor: "#9dd0ff" };
+      return { backgroundColor: light["indigo-soft"], textColor: light["indigo-text"] };
     case "medium":
-      return { backgroundColor: "rgba(255,183,77,0.16)", textColor: "#ffd39a" };
+      return { backgroundColor: light["gold-soft"], textColor: light["gold-text"] };
     case "high":
-      return { backgroundColor: "rgba(255,126,95,0.16)", textColor: "#ffb3a0" };
+      return { backgroundColor: light["wait-soft"], textColor: light.wait };
     case "premium":
-      return { backgroundColor: "rgba(214,186,255,0.20)", textColor: colors.brand };
+      return { backgroundColor: light["indigo-soft"], textColor: colors.brand };
   }
 }
 
@@ -247,7 +247,7 @@ export function GroupDetailScreen({ route }: Props): React.JSX.Element {
               <View style={{ gap: 12 }}>
                 <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
                   <View style={{ flex: 1, gap: 8 }}>
-                    <View style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, alignSelf: "flex-start", backgroundColor: meta?.backgroundColor ?? "rgba(214,186,255,0.20)" }}>
+                    <View style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, alignSelf: "flex-start", backgroundColor: meta?.backgroundColor ?? light["indigo-soft"] }}>
                       <Text style={{ color: meta?.textColor ?? colors.brandSoft, fontWeight: "800", fontSize: 11 }}>
                         {group.groupType.toUpperCase()}
                       </Text>
@@ -279,8 +279,8 @@ export function GroupDetailScreen({ route }: Props): React.JSX.Element {
                     style={{
                       borderRadius: 12,
                       borderWidth: 1,
-                      borderColor: "rgba(255,211,154,0.35)",
-                      backgroundColor: "rgba(255,211,154,0.12)",
+                      borderColor: light["wait-soft"],
+                      backgroundColor: light["wait-soft"],
                       paddingHorizontal: 12,
                       paddingVertical: 10,
                       gap: 4,
@@ -326,8 +326,8 @@ export function GroupDetailScreen({ route }: Props): React.JSX.Element {
                       style={{
                         borderRadius: 12,
                         borderWidth: 1,
-                        borderColor: "rgba(255,211,154,0.25)",
-                        backgroundColor: "rgba(255,211,154,0.08)",
+                        borderColor: light["wait-soft"],
+                        backgroundColor: light["wait-soft"],
                         padding: 12,
                         gap: 6,
                       }}

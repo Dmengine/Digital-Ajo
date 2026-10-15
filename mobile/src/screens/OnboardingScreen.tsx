@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Card, Eyebrow, PrimaryButton, Screen, Subtitle, Title } from "../components/Ui";
-import { colors } from "../theme/colors";
+import { colors, light } from "../theme/colors";
 
 const slides = [
   {
@@ -112,7 +112,7 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps): React.JSX
                     height: 8,
                     flex: 1,
                     borderRadius: 999,
-                    backgroundColor: dotIndex === index ? colors.brand : "rgba(75,68,84,0.45)",
+                    backgroundColor: dotIndex === index ? colors.brand : light.line,
                   }}
                 />
               ))}

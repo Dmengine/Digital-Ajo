@@ -5,7 +5,7 @@ import { browseGroups, type GroupSummary } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
 import { useAuth } from "../store/AuthContext";
 import { Card, NonCustodialNotice } from "../components/Ui";
-import { colors } from "../theme/colors";
+import { colors, light } from "../theme/colors";
 
 const formatMoney = (value: number) => `₦${Number(value || 0).toLocaleString()}`;
 
@@ -94,7 +94,7 @@ export function DashboardScreen({
         {profileImage ? (
           <Image
             source={{ uri: profileImage }}
-            style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "rgba(214,186,255,0.2)" }}
+            style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: light["indigo-soft"] }}
           />
         ) : (
           <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.panelElevated, alignItems: "center", justifyContent: "center" }}>

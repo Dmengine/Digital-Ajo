@@ -1,85 +1,70 @@
+// Generates the app icon set from the ContriPay logo mark (same geometry as LogoMark):
+// indigo rounded square, dashed white circle, marigold dot. 32-unit design grid.
+// Run from mobile/:  swift scripts/make_icons.swift
 import AppKit
 
-func hex(_ h: String, _ a: CGFloat = 1.0) -> NSColor {
-    let s = h.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+func hex(_ h: String) -> NSColor {
     var v: UInt64 = 0
-    Scanner(string: s).scanHexInt64(&v)
-    return NSColor(
-        red: CGFloat((v >> 16) & 0xFF) / 255,
-        green: CGFloat((v >> 8) & 0xFF) / 255,
-        blue: CGFloat(v & 0xFF) / 255,
-        alpha: a
-    )
+    Scanner(string: h).scanHexInt64(&v)
+    return NSColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
 }
 
-func writePNG(_ image: NSImage, to path: String) throws {
-    guard let tiff = image.tiffRepresentation,
-          let rep = NSBitmapImageRep(data: tiff),
-          let png = rep.representation(using: .png, properties: [:]) else {
-        throw NSError(domain: "icon", code: 1)
+let indigo = hex("1E2A6E")
+let gold = hex("F2B33D")
+
+/// Draws the mark's circle + dot. `unit` = pixels per design unit, `origin` = top-left of the 32x32 grid.
+func drawMark(unit u: CGFloat, origin o: CGPoint, canvas: CGFloat, background: Bool, cornerUnits: CGFloat = 10) {
+    // AppKit is y-up; the design grid is y-down.
+    func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: o.x + x * u, y: canvas - (o.y + y * u)) }
+    if background {
+        let r = NSRect(x: o.x, y: canvas - (o.y + 32 * u), width: 32 * u, height: 32 * u)
+        indigo.setFill()
+        NSBezierPath(roundedRect: r, xRadius: cornerUnits * u, yRadius: cornerUnits * u).fill()
     }
-    try png.write(to: URL(fileURLWithPath: path))
+    let c = pt(16, 16)
+    let ring = NSBezierPath(ovalIn: NSRect(x: c.x - 8.5 * u, y: c.y - 8.5 * u, width: 17 * u, height: 17 * u))
+    ring.lineWidth = 2.2 * u
+    ring.lineCapStyle = .round
+    var dash: [CGFloat] = [4.2 * u, 2.4 * u]
+    ring.setLineDash(&dash, count: 2, phase: 0)
+    NSColor.white.setStroke()
+    ring.stroke()
+    let d = pt(16, 7.5)
+    gold.setFill()
+    NSBezierPath(ovalIn: NSRect(x: d.x - 3.2 * u, y: d.y - 3.2 * u, width: 6.4 * u, height: 6.4 * u)).fill()
 }
 
-func drawGlyph(in rect: NSRect) {
-    let panel = NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.22, yRadius: rect.height * 0.22)
-    hex("D6BAFF", 0.18).setFill()
-    panel.fill()
-
-    let cFont = NSFont.systemFont(ofSize: rect.width * 0.60, weight: .black)
-    let cAttr: [NSAttributedString.Key: Any] = [.font: cFont, .foregroundColor: hex("D6BAFF")]
-    let c = NSAttributedString(string: "C", attributes: cAttr)
-    let cSize = c.size()
-    c.draw(at: NSPoint(x: rect.midX - cSize.width * 0.57, y: rect.midY - cSize.height * 0.45))
-
-    let coin = NSRect(x: rect.maxX - rect.width * 0.30, y: rect.minY + rect.height * 0.12, width: rect.width * 0.23, height: rect.width * 0.23)
-    let coinPath = NSBezierPath(ovalIn: coin)
-    hex("40E56C").setFill()
-    coinPath.fill()
-
-    let nFont = NSFont.systemFont(ofSize: coin.width * 0.52, weight: .heavy)
-    let nAttr: [NSAttributedString.Key: Any] = [.font: nFont, .foregroundColor: hex("003912")]
-    let n = NSAttributedString(string: "N", attributes: nAttr)
-    let nSize = n.size()
-    n.draw(at: NSPoint(x: coin.midX - nSize.width / 2, y: coin.midY - nSize.height / 2 + 1))
+func render(_ px: CGFloat, _ draw: (CGFloat) -> Void) -> Data {
+    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(px), pixelsHigh: Int(px), bitsPerSample: 8, samplesPerPixel: 4,
+                               hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    draw(px)
+    NSGraphicsContext.restoreGraphicsState()
+    return rep.representation(using: .png, properties: [:])!
 }
 
-let size = NSSize(width: 1024, height: 1024)
-let full = NSRect(origin: .zero, size: size)
+func write(_ data: Data, _ path: String) { try! data.write(to: URL(fileURLWithPath: path)); print("wrote \(path)") }
 
-let icon = NSImage(size: size)
-icon.lockFocus()
+// iOS / store icon: full-bleed indigo square (the OS applies its own corner mask).
+write(render(1024) { s in
+    indigo.setFill(); NSRect(x: 0, y: 0, width: s, height: s).fill()
+    let u = s / 32 * 0.86
+    drawMark(unit: u, origin: CGPoint(x: (s - 32 * u) / 2, y: (s - 32 * u) / 2), canvas: s, background: false)
+}, "assets/icon.png")
 
-let back = NSBezierPath(roundedRect: full, xRadius: 220, yRadius: 220)
-back.addClip()
-let gradient = NSGradient(colors: [hex("111417"), hex("2B1F35"), hex("1D2023")])!
-gradient.draw(in: full, angle: 310)
-hex("AB73FF", 0.25).setFill()
-NSBezierPath(ovalIn: NSRect(x: 110, y: 650, width: 430, height: 430)).fill()
-hex("40E56C", 0.13).setFill()
-NSBezierPath(ovalIn: NSRect(x: 600, y: 120, width: 300, height: 300)).fill()
+// Android adaptive foreground: transparent, mark inside the 66% safe zone (background colour in app.json).
+write(render(1024) { s in
+    let u = s * 0.62 / 32
+    drawMark(unit: u, origin: CGPoint(x: (s - 32 * u) / 2, y: (s - 32 * u) / 2), canvas: s, background: false)
+}, "assets/adaptive-icon.png")
 
-drawGlyph(in: NSRect(x: 200, y: 200, width: 624, height: 624))
-icon.unlockFocus()
+// Splash: the full rounded-square mark on transparent.
+write(render(512) { s in
+    drawMark(unit: s / 32, origin: .zero, canvas: s, background: true)
+}, "assets/splash-icon.png")
 
-let adaptive = NSImage(size: size)
-adaptive.lockFocus()
-NSColor.clear.setFill()
-full.fill()
-drawGlyph(in: NSRect(x: 168, y: 168, width: 688, height: 688))
-adaptive.unlockFocus()
-
-let favicon = NSImage(size: NSSize(width: 64, height: 64))
-favicon.lockFocus()
-icon.draw(in: NSRect(x: 0, y: 0, width: 64, height: 64), from: full, operation: .copy, fraction: 1.0)
-favicon.unlockFocus()
-
-do {
-    try writePNG(icon, to: "assets/icon.png")
-    try writePNG(adaptive, to: "assets/adaptive-icon.png")
-    try writePNG(favicon, to: "assets/favicon.png")
-    print("Icon assets generated")
-} catch {
-    fputs("Icon generation failed: \(error)\n", stderr)
-    exit(1)
-}
+// Web favicon for Expo web.
+write(render(48) { s in
+    drawMark(unit: s / 32, origin: .zero, canvas: s, background: true)
+}, "assets/favicon.png")
