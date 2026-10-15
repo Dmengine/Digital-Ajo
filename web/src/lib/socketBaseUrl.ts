@@ -1,6 +1,7 @@
-/** Socket.IO runs on the API host (not under `/api`). */
+/** Socket.IO runs on the API host (not under `/api`). Mirrors the API base URL in api/client.ts. */
 export function getSocketBaseUrl(): string {
-   const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:3001/api";
-  const trimmed = base.replace(/\/$/, "");
-   return trimmed.replace(/\/api$/, "") || "http://localhost:3001";
+  const configured = String(import.meta.env.VITE_API_BASE_URL ?? "").trim();
+  if (configured) return configured.replace(/\/+$/, "").replace(/\/api$/, "");
+  // Production: the deployed API. Dev: same origin, forwarded to the API by the Vite proxy.
+  return import.meta.env.PROD ? "https://digital-ajo.onrender.com" : window.location.origin;
 }
