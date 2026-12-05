@@ -7,17 +7,10 @@ import { notify } from "./notification.service";
 import { requireGroupMember } from "./groupMember.service";
 import { applyRestrictionIfNeeded, reliabilityEvents } from "./reliability.service";
 
-/**
- * Non-custodial round logic. Members transfer money directly to the round's recipient.
- * ContriPay never receives money. Only the group admin (group.createdBy) can record a
- * contribution as paid; a member's "I've sent my payment" only notifies the admin.
- */
-
 export const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const DEFAULT_GRACE_HOURS = 48;
 
-/** Round 1 opens for payment (and membership locks) this long before the start date. */
 export const ROUND_OPEN_LEAD_MS = 48 * HOUR_MS;
 
 const UNCONFIRMED_STATUSES: ContributionStatus[] = ["pending", "marked_paid", "unpaid", "defaulted"];
