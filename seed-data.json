@@ -1,6 +1,7 @@
 {
-  "_about": "ContriPay demo seed for Project Dawn Task 1. All people, emails, phone numbers and bank details are fictional test data.",
-  "testPassword": "DawnTest#2026",
+  "_about": "ContriPay demo seed for local testing. All people, emails, phone numbers and bank details are fictional test data.",
+"testPassword": "Demo#2026",
+"inviteCode": "YABA2026",
   "group": {
     "name": "Yaba Tech Friends Ajo",
     "description": "Weekly ajo for six-month equipment savings (demo data).",

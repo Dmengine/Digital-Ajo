@@ -1,7 +1,6 @@
 /**
- * Loads seed-data.json into the ContriPay database for the Project Dawn recording.
- *
- *   node scripts/seed-dawn.js [path/to/seed-data.json] [--allow-remote] [--remove]
+  * Loads seed-data.json into a local ContriPay database for demos and testing.
+ *   node scripts/seed-demo.js path/to/seed-data.json
  *
  *   --remove        delete the demo data and exit (does not re-create it)
  *
