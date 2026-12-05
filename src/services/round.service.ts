@@ -37,7 +37,6 @@ export function membershipLocksAt(group: { startDate: Date }): Date {
   return new Date(new Date(group.startDate).getTime() - ROUND_OPEN_LEAD_MS);
 }
 
-/** True while new members may still join or be added. */
 export function isMembershipOpen(group: { status: string; startDate: Date }, now = new Date()): boolean {
   return group.status === "open" && now < membershipLocksAt(group);
 }
@@ -46,10 +45,6 @@ export function recipientForRound<M extends MemberLike>(members: M[], round: num
   return members.find((m) => m.order === round);
 }
 
-/**
- * Locks membership and opens round 1 once we're within ROUND_OPEN_LEAD_MS of the start date.
- * Groups with fewer than 2 members are cancelled (there is nobody to pay).
- */
 export async function activateGroupIfDue(group: any, now: Date): Promise<boolean> {
   if (group.status !== "open" || now < membershipLocksAt(group)) return false;
 
@@ -137,11 +132,6 @@ async function announceRound(group: any) {
   );
 }
 
-/**
- * If the admin has confirmed every payer for `round`, marks the recipient as received and
- * advances (or completes) the group. Atomic on currentRound so concurrent callers settle once.
- * Reliability points are awarded here (not on confirm) so an admin "undo" never has to reverse them.
- */
 export async function settleRoundIfComplete(groupId: mongoose.Types.ObjectId | string, round: number, now = new Date()) {
   const group = await GroupAjoModel.findById(groupId);
   if (!group || group.status !== "active" || group.currentRound !== round) return false;
@@ -179,8 +169,6 @@ export async function settleRoundIfComplete(groupId: mongoose.Types.ObjectId | s
       $unset: unsetRoundState,
     };
   } else {
-    // Keep the original schedule, but never open a round with less than the reminder window
-    // left (e.g. after a long pause caused by a default).
     const scheduled = computeRoundDueAt(group.startDate, group.frequency, round + 1);
     const earliest = new Date(now.getTime() + ROUND_OPEN_LEAD_MS);
     update = {
