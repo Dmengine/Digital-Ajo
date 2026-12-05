@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { login } from "../api/auth.api";
 import { extractApiMessage } from "../api/client";
-import { Card, ErrorText, Eyebrow, Field, PrimaryButton, Screen, Subtitle, Title } from "../components/Ui";
+import { Card, ErrorText, Eyebrow, Field, PrimaryButton, Screen, Subtitle, Title } from "../components/Legacy";
 import { useAuth } from "../store/AuthContext";
 import { colors } from "../theme/colors";
 

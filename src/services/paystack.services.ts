@@ -7,11 +7,6 @@ export type ResolvedBankAccount = {
   accountName: string;
 };
 
-/**
- * Looks up the real account holder name for a NUBAN account via Paystack's
- * GET /bank/resolve. This is the only Paystack call the platform makes:
- * ContriPay never holds, collects or transfers user funds.
- */
 export const resolveBankAccount = async (accountNumber: string, bankCode: string): Promise<ResolvedBankAccount> => {
   const paystack = getPaystack();
   try {

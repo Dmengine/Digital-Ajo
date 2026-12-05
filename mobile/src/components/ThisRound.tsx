@@ -10,8 +10,8 @@ import {
   type CurrentRoundResponse,
 } from "../api/groups.api";
 import { extractApiMessage } from "../api/client";
-import { Card, ErrorText, Field, NON_CUSTODIAL_NOTICE, PrimaryButton, SectionLabel } from "./Ui";
-import { colors } from "../theme/colors";
+import { Card, ErrorText, Field, NON_CUSTODIAL_NOTICE, PrimaryButton, SectionLabel } from "./Legacy";
+import { colors, light } from "../theme/colors";
 
 const STATUS_LABEL: Record<ContributionStatus, string> = {
   pending: "Not paid yet",
@@ -147,7 +147,7 @@ export function ThisRound({ groupId, onChanged }: { groupId: string; onChanged?:
                     paddingHorizontal: 10,
                     paddingVertical: 5,
                     borderRadius: 999,
-                    backgroundColor: "rgba(214,186,255,0.15)",
+                    backgroundColor: light["indigo-soft"],
                     opacity: pressed ? 0.7 : 1,
                   })}
                 >
@@ -239,7 +239,7 @@ export function ThisRound({ groupId, onChanged }: { groupId: string; onChanged?:
                       paddingVertical: 10,
                       borderRadius: 12,
                       alignItems: "center",
-                      backgroundColor: "rgba(255,180,171,0.16)",
+                      backgroundColor: light["bad-soft"],
                       opacity: pressed || busy !== null ? 0.6 : 1,
                     })}
                   >
@@ -258,7 +258,7 @@ export function ThisRound({ groupId, onChanged }: { groupId: string; onChanged?:
                       paddingVertical: 10,
                       borderRadius: 12,
                       alignItems: "center",
-                      backgroundColor: "rgba(64,229,108,0.18)",
+                      backgroundColor: light["ok-soft"],
                       opacity: pressed || busy !== null ? 0.6 : 1,
                     })}
                   >

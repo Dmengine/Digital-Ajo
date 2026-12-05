@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, StatusBar, Text, View } from "react-native";
-import { DarkTheme, NavigationContainer } from "@react-navigation/native";
+import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
+import { useFonts } from "expo-font";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -10,9 +11,11 @@ import { LoginScreen } from "./src/screens/LoginScreen";
 import { RegisterScreen } from "./src/screens/RegisterScreen";
 import { DashboardScreen } from "./src/screens/DashboardScreen";
 import { GroupsScreen } from "./src/screens/GroupsScreen";
+import { CreateGroupScreen } from "./src/screens/CreateGroupScreen";
 import { GroupDetailScreen } from "./src/screens/GroupDetailScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
-import { colors } from "./src/theme/colors";
+import { colors, light } from "./src/theme/colors";
+import { fontMap } from "./src/theme/fonts";
 import type { RootStackParamList } from "./src/navigation/types";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -30,7 +33,7 @@ const linking = {
 function LoadingScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24 }}>
         <View style={{ alignItems: "center", gap: 12 }}>
           <View
@@ -127,12 +130,14 @@ function AppStack({ onLogout }: { onLogout: () => void }) {
         {({ navigation }) => (
           <DashboardScreen
             onOpenGroups={() => navigation.navigate("Groups")}
+            onCreateGroup={() => navigation.navigate("CreateGroup")}
             onOpenGroup={(groupId, groupName) => navigation.navigate("GroupDetail", { groupId, groupName })}
             onOpenProfile={() => navigation.navigate("Profile")}
           />
         )}
       </Stack.Screen>
       <Stack.Screen name="Groups" component={GroupsScreen} />
+      <Stack.Screen name="CreateGroup" component={CreateGroupScreen} options={{ headerShown: false }} />
       <Stack.Screen
         name="GroupDetail"
         component={GroupDetailScreen}
@@ -181,16 +186,17 @@ function Navigator() {
   return (
     <NavigationContainer
       linking={linking}
+      // Light tokens until the screens are rebuilt with useTheme() in phase 3.
       theme={{
-        ...DarkTheme,
+        ...DefaultTheme,
         colors: {
-          ...DarkTheme.colors,
-          background: colors.bg,
-          card: colors.panel,
-          text: colors.text,
-          border: colors.border,
-          primary: colors.brand,
-          notification: colors.accent,
+          ...DefaultTheme.colors,
+          background: light.paper,
+          card: light.card,
+          text: light.ink,
+          border: light.line,
+          primary: light["indigo-text"],
+          notification: light.gold,
         },
       }}
     >
@@ -212,9 +218,12 @@ function Navigator() {
 }
 
 export default function App() {
+  // Bricolage Grotesque + Figtree must be loaded before any text renders.
+  const [fontsLoaded, fontError] = useFonts(fontMap);
+  if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <AuthProvider>
         <Navigator />
       </AuthProvider>

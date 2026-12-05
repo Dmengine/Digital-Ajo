@@ -20,18 +20,13 @@ const userSchema = new mongoose.Schema(
     isFlagged: { type: Boolean, default: false },
     flagReason: { type: String, trim: true, maxlength: 500 },
     tokenVersion: { type: Number, default: 0, min: 0 },
-    /** MVP: Basic KYC must be completed before a user can create/join groups. */
     basicKycCompleted: { type: Boolean, default: false },
-    /** MVP avatar (data URL or URL). For production, store in object storage. */
     profileImage: { type: String },
-    /** Where this member receives their payout. Other members transfer to it directly. */
     bankAccount: {
       accountNumber: { type: String },
       bankName: { type: String },
       bankCode: { type: String },
-      /** Account holder name as returned by Paystack's bank resolve endpoint. */
       accountName: { type: String },
-      /** Set only after a successful Paystack bank resolve. */
       confirmedAt: { type: Date },
     },
     phoneVerification: {
@@ -42,15 +37,12 @@ const userSchema = new mongoose.Schema(
       verifiedAt: { type: Date },
     },
     kycProfile: {
-      /** BVN/NIN is collected but NOT verified against NIBSS/NIMC. Never set true without a real check. */
       identityVerified: { type: Boolean, default: false },
       identityType: { type: String, enum: ["bvn", "nin"] },
       identityLast4: { type: String },
-      /** Bank account holder name confirmed via Paystack bank resolve. */
       verifiedBankAccountName: { type: String },
       detailsSubmittedAt: { type: Date },
     },
-    /** NDPA: when the user accepted the privacy notice at registration. */
     consentAcceptedAt: { type: Date },
   },
   { timestamps: true }

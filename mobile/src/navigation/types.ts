@@ -4,6 +4,7 @@ export type RootStackParamList = {
   Register: undefined;
   Dashboard: undefined;
   Groups: undefined;
+  CreateGroup: undefined;
   GroupDetail: { groupId: string; groupName?: string };
   Profile: undefined;
 };

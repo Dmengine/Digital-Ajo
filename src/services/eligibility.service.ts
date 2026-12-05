@@ -10,8 +10,6 @@ type UserEligibilityInput = {
   isRestricted?: boolean;
 };
 
-// MVP security: basic KYC is required for group creation/joining.
-// Reliability score gates and higher tier gates are intentionally removed from MVP.
 const minKyc: Record<GroupRiskType, KycTier> = {
   low: 1,
   medium: 1,

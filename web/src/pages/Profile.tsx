@@ -117,25 +117,25 @@ export default function Profile() {
   return (
     <div className="space-y-6">
       <div className="relative">
-        <div className="absolute -inset-1 bg-linear-to-r from-[#d6baff]/20 to-[#40e56c]/10 blur-2xl opacity-50 pointer-events-none"></div>
-        <div className="relative rounded-lg border border-[#4b4454]/30 bg-[#1d2023] p-6">
+        <div className="absolute -inset-1 bg-linear-to-r from-indigo-text/20 to-ok/10 blur-2xl opacity-50 pointer-events-none"></div>
+        <div className="relative rounded-lg border border-line/30 bg-card p-6">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               {avatarPreview ? (
                 <img
                   src={avatarPreview}
                   alt="avatar"
-                  className="h-16 w-16 rounded-full object-cover border-2 border-[#d6baff]"
+                  className="h-16 w-16 rounded-full object-cover border-2 border-indigo-text"
                 />
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#d6baff]/20 text-sm font-bold text-[#d6baff] border-2 border-[#d6baff]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-text/20 text-sm font-bold text-indigo-text border-2 border-indigo-text">
                   {avatarText}
                 </div>
               )}
               <div>
-                <div className="text-xs uppercase tracking-wider text-[#968da0] font-bold">Member</div>
-                <div className="font-headline text-2xl font-bold text-[#e1e2e7] mt-1">{user?.name ?? "—"}</div>
-                <div className="mt-1 text-sm text-[#968da0]">@{user?.username ?? "username"}</div>
+                <div className="text-xs uppercase tracking-wider text-ink-3 font-bold">Member</div>
+                <div className="font-headline text-2xl font-bold text-ink mt-1">{user?.name ?? "—"}</div>
+                <div className="mt-1 text-sm text-ink-3">@{user?.username ?? "username"}</div>
               </div>
             </div>
 
@@ -143,7 +143,7 @@ export default function Profile() {
               className={
                 "rounded-lg px-4 py-3 text-sm font-bold uppercase tracking-wide " +
                 (detailsSubmitted
-                  ? "bg-[#40e56c]/20 text-[#40e56c] border border-[#40e56c]/40"
+                  ? "bg-ok/20 text-ok border border-ok/40"
                   : "bg-amber-500/20 text-amber-300 border border-amber-500/40")
               }
             >
@@ -152,37 +152,37 @@ export default function Profile() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg border border-[#4b4454]/30 bg-[#323538]/30 p-4">
-              <div className="text-sm font-bold text-[#e1e2e7] uppercase tracking-wide">Account Details</div>
-              <div className="mt-3 space-y-2 text-sm text-[#cdc2d7]">
+            <div className="rounded-lg border border-line/30 bg-sunk/30 p-4">
+              <div className="text-sm font-bold text-ink uppercase tracking-wide">Account Details</div>
+              <div className="mt-3 space-y-2 text-sm text-ink-2">
                 <div>
-                  <span className="font-bold text-[#e1e2e7]">Email:</span>
+                  <span className="font-bold text-ink">Email:</span>
                   <span className="ml-2">{user?.email}</span>
                 </div>
                 <div>
-                  <span className="font-bold text-[#e1e2e7]">Username:</span>
+                  <span className="font-bold text-ink">Username:</span>
                   <span className="ml-2">{user?.username}</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#4b4454]/30 bg-[#323538]/30 p-4">
-              <div className="text-sm font-bold text-[#e1e2e7] uppercase tracking-wide">Details & payout account</div>
-              <div className="mt-3 text-sm text-[#968da0]">
+            <div className="rounded-lg border border-line/30 bg-sunk/30 p-4">
+              <div className="text-sm font-bold text-ink uppercase tracking-wide">Details & payout account</div>
+              <div className="mt-3 text-sm text-ink-3">
                 Needed to create or join groups. When it's your turn, other members pay directly into this bank
                 account. ContriPay never receives or holds the money.
               </div>
 
               {detailsSubmitted ? (
-                <div className="mt-4 space-y-2 text-sm text-[#cdc2d7]">
+                <div className="mt-4 space-y-2 text-sm text-ink-2">
                   <div>
-                    <span className="font-bold text-[#e1e2e7]">{identity?.type ? identity.type.toUpperCase() : "BVN/NIN"}:</span>
+                    <span className="font-bold text-ink">{identity?.type ? identity.type.toUpperCase() : "BVN/NIN"}:</span>
                     <span className="ml-2">
                       {identity?.last4 ? `•••••••${identity.last4}` : "—"} · details submitted (not verified)
                     </span>
                   </div>
                   <div>
-                    <span className="font-bold text-[#e1e2e7]">Payout account:</span>
+                    <span className="font-bold text-ink">Payout account:</span>
                     <span className="ml-2">
                       {bankAccount
                         ? `${bankAccount.accountName ?? "—"} · ${bankAccount.bankName ?? ""} · ${bankAccount.accountNumber}`
@@ -190,7 +190,7 @@ export default function Profile() {
                     </span>
                   </div>
                   {bankAccount?.confirmed ? (
-                    <div className="inline-flex rounded-full bg-[#40e56c]/15 px-3 py-1 text-xs font-bold text-[#40e56c]">
+                    <div className="inline-flex rounded-full bg-ok/15 px-3 py-1 text-xs font-bold text-ok">
                       Bank account confirmed
                     </div>
                   ) : (
@@ -207,9 +207,9 @@ export default function Profile() {
                   onSubmit={form.handleSubmit((values) => kycMut.mutate(values))}
                 >
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#968da0] uppercase tracking-wide">ID type</label>
+                    <label className="text-xs font-bold text-ink-3 uppercase tracking-wide">ID type</label>
                     <select
-                      className="w-full rounded-lg border border-[#4b4454]/30 bg-[#323538] px-4 py-2 text-[#e1e2e7] outline-none focus:ring-2 focus:ring-[#d6baff]/40"
+                      className="w-full rounded-lg border border-line/30 bg-sunk px-4 py-2 text-ink outline-none focus:ring-2 focus:ring-indigo-text/40"
                       {...form.register("identityType")}
                     >
                       <option value="bvn">BVN</option>
@@ -225,23 +225,23 @@ export default function Profile() {
                     ] as const
                   ).map(([key, label, type]) => (
                     <div key={key} className="space-y-2">
-                      <label className="text-xs font-bold text-[#968da0] uppercase tracking-wide">{label}</label>
+                      <label className="text-xs font-bold text-ink-3 uppercase tracking-wide">{label}</label>
                       <input
                         type={type}
                         inputMode={key === "bvnOrNin" || key === "accountNumber" ? "numeric" : undefined}
-                        className="w-full rounded-lg border border-[#4b4454]/30 bg-[#323538] px-4 py-2 text-[#e1e2e7] placeholder:text-[#968da0] outline-none focus:ring-2 focus:ring-[#d6baff]/40 transition-all"
+                        className="w-full rounded-lg border border-line/30 bg-sunk px-4 py-2 text-ink placeholder:text-ink-3 outline-none focus:ring-2 focus:ring-indigo-text/40 transition-all"
                         {...form.register(key)}
                       />
                       {form.formState.errors[key] ? (
-                        <div className="text-xs text-[#ffb4ab] font-bold">{form.formState.errors[key]?.message as any}</div>
+                        <div className="text-xs text-bad font-bold">{form.formState.errors[key]?.message as any}</div>
                       ) : null}
                     </div>
                   ))}
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#968da0] uppercase tracking-wide">Bank</label>
+                    <label className="text-xs font-bold text-ink-3 uppercase tracking-wide">Bank</label>
                     <select
-                      className="w-full rounded-lg border border-[#4b4454]/30 bg-[#323538] px-4 py-2 text-[#e1e2e7] outline-none focus:ring-2 focus:ring-[#d6baff]/40"
+                      className="w-full rounded-lg border border-line/30 bg-sunk px-4 py-2 text-ink outline-none focus:ring-2 focus:ring-indigo-text/40"
                       disabled={banksLoading}
                       {...form.register("bankCode")}
                     >
@@ -253,20 +253,20 @@ export default function Profile() {
                       ))}
                     </select>
                     {banksError ? (
-                      <div className="text-xs text-[#ffb4ab] font-bold">Couldn't load the bank list. Refresh to try again.</div>
+                      <div className="text-xs text-bad font-bold">Couldn't load the bank list. Refresh to try again.</div>
                     ) : null}
                     {form.formState.errors.bankCode ? (
-                      <div className="text-xs text-[#ffb4ab] font-bold">{form.formState.errors.bankCode.message}</div>
+                      <div className="text-xs text-bad font-bold">{form.formState.errors.bankCode.message}</div>
                     ) : null}
                   </div>
 
-                  <div className="text-xs text-[#968da0]">
+                  <div className="text-xs text-ink-3">
                     We check the account name with your bank. Your BVN/NIN is not verified; we keep only its last 4
                     digits.
                   </div>
 
                   {kycMut.isError ? (
-                    <div className="rounded-lg border border-[#ffb4ab]/20 bg-[#ffb4ab]/10 px-4 py-3 text-sm text-[#ffb4ab] font-bold">
+                    <div className="rounded-lg border border-bad/20 bg-bad/10 px-4 py-3 text-sm text-bad font-bold">
                       {getAxiosErrorMessage(kycMut.error)}
                     </div>
                   ) : null}
@@ -274,7 +274,7 @@ export default function Profile() {
                   <div className="flex gap-3">
                     <button
                       disabled={kycMut.isPending}
-                      className="flex-1 rounded-lg bg-linear-to-br from-[#d6baff] to-[#ab73ff] px-6 py-3 text-sm font-bold text-[#111417] uppercase tracking-wide hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-60 shadow-[0_8px_24px_rgba(214,186,255,0.25)]"
+                      className="flex-1 rounded-lg bg-linear-to-br from-indigo-text to-indigo-2 px-6 py-3 text-sm font-bold text-paper uppercase tracking-wide hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-60 shadow-card"
                       type="submit"
                     >
                       {kycMut.isPending ? "Checking bank account..." : "Submit details"}
@@ -283,7 +283,7 @@ export default function Profile() {
                       <button
                         type="button"
                         onClick={() => setEditingDetails(false)}
-                        className="rounded-lg border border-[#4b4454]/40 px-4 py-3 text-sm font-bold text-[#cdc2d7]"
+                        className="rounded-lg border border-line/40 px-4 py-3 text-sm font-bold text-ink-2"
                       >
                         Cancel
                       </button>
@@ -294,14 +294,14 @@ export default function Profile() {
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link
                     to="/groups/create"
-                    className="inline-flex items-center rounded-lg bg-[#40e56c] px-6 py-2 text-sm font-bold text-[#003912] uppercase tracking-wide hover:opacity-90 transition-all"
+                    className="inline-flex items-center rounded-lg bg-ok px-6 py-2 text-sm font-bold text-white uppercase tracking-wide hover:opacity-90 transition-all"
                   >
                     Create a Group Now
                   </Link>
                   <button
                     type="button"
                     onClick={() => setEditingDetails(true)}
-                    className="rounded-lg border border-[#4b4454]/40 px-4 py-2 text-sm font-bold text-[#cdc2d7] hover:bg-[#4b4454]/20"
+                    className="rounded-lg border border-line/40 px-4 py-2 text-sm font-bold text-ink-2 hover:bg-line/20"
                   >
                     Update details
                   </button>
@@ -310,14 +310,14 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-lg border border-[#4b4454]/30 bg-[#323538]/30 p-6">
-            <div className="text-sm font-bold text-[#e1e2e7] uppercase tracking-wide">Upload Profile Image</div>
-            <div className="mt-2 text-sm text-[#968da0]">
+          <div className="mt-8 rounded-lg border border-line/30 bg-sunk/30 p-6">
+            <div className="text-sm font-bold text-ink uppercase tracking-wide">Upload Profile Image</div>
+            <div className="mt-2 text-sm text-ink-3">
               MVP: stored as a data URL in MongoDB. Keep it small.
             </div>
 
             <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-xs text-[#968da0] font-bold uppercase tracking-wide">
+              <div className="text-xs text-ink-3 font-bold uppercase tracking-wide">
                 {avatarMut.isPending ? "Updating..." : "Choose an image (PNG/JPG/WebP)."}
               </div>
 
@@ -335,13 +335,13 @@ export default function Profile() {
 
                 <label
                   htmlFor="avatarUpload"
-                  className="cursor-pointer select-none rounded-lg bg-linear-to-br from-[#d6baff] to-[#ab73ff] px-6 py-2 text-sm font-bold text-[#111417] uppercase tracking-wide shadow-[0_8px_24px_rgba(214,186,255,0.25)] hover:opacity-90 active:scale-[0.98] transition-all"
+                  className="cursor-pointer select-none rounded-lg bg-linear-to-br from-indigo-text to-indigo-2 px-6 py-2 text-sm font-bold text-paper uppercase tracking-wide shadow-card hover:opacity-90 active:scale-[0.98] transition-all"
                 >
                   {avatarMut.isPending ? "Uploading..." : "Upload Image"}
                 </label>
 
                 {avatarPreview ? (
-                  <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#d6baff] shadow-md">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-indigo-text shadow-md">
                     <img src={avatarPreview} alt="preview" className="h-full w-full object-cover" />
                   </div>
                 ) : null}
@@ -349,7 +349,7 @@ export default function Profile() {
             </div>
 
             {avatarMut.isError ? (
-              <div className="mt-4 rounded-lg border border-[#ffb4ab]/20 bg-[#ffb4ab]/10 px-4 py-3 text-sm text-[#ffb4ab] font-bold">
+              <div className="mt-4 rounded-lg border border-bad/20 bg-bad/10 px-4 py-3 text-sm text-bad font-bold">
                 {getAxiosErrorMessage(avatarMut.error)}
               </div>
             ) : null}

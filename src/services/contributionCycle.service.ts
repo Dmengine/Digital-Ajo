@@ -12,10 +12,6 @@ import {
   settleRoundIfComplete,
 } from "./round.service";
 
-/**
- * Periodic job. It only reminds, pauses and records defaults: no money is ever
- * debited, charged or withheld. Members pay each other directly.
- */
 
 async function sendRoundReminder(group: any, hoursLeft: 48 | 24) {
   const recipient = recipientForRound<{ user: any; order: number }>(group.members, group.currentRound);

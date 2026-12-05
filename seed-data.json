@@ -1,0 +1,40 @@
+{
+  "_about": "ContriPay demo seed for Project Dawn Task 1. All people, emails, phone numbers and bank details are fictional test data.",
+  "testPassword": "DawnTest#2026",
+  "group": {
+    "name": "Yaba Tech Friends Ajo",
+    "description": "Weekly ajo for six-month equipment savings (demo data).",
+    "groupType": "low",
+    "contributionAmount": 20000,
+    "frequency": "weekly",
+    "inviteCode": "DAWN2026",
+    "startsInDays": 3,
+    "adminUsername": "tunde_admin"
+  },
+  "users": [
+    {
+      "username": "amaka_obi", "name": "Amaka Obi", "email": "amaka.obi@contripay.test", "phone": "+2348000000001",
+      "order": 1,
+      "bankAccount": { "accountNumber": "0000000001", "bankName": "Demo Bank (Test)", "bankCode": "000", "accountName": "AMAKA OBI" },
+      "round1Contribution": null
+    },
+    {
+      "username": "tunde_admin", "name": "Tunde Bakare", "email": "tunde.admin@contripay.test", "phone": "+2348000000002",
+      "order": 2,
+      "bankAccount": { "accountNumber": "0000000002", "bankName": "Demo Bank (Test)", "bankCode": "000", "accountName": "TUNDE BAKARE" },
+      "round1Contribution": { "status": "confirmed", "payerReference": "TRF/DEMO/000101", "markedPaidHoursAgo": 20, "confirmedHoursAgo": 18 }
+    },
+    {
+      "username": "chidi_eze", "name": "Chidi Eze", "email": "chidi.eze@contripay.test", "phone": "+2348000000003",
+      "order": 3,
+      "bankAccount": { "accountNumber": "0000000003", "bankName": "Demo Bank (Test)", "bankCode": "000", "accountName": "CHIDI EZE" },
+      "round1Contribution": { "status": "marked_paid", "payerReference": "TRF/DEMO/000102", "markedPaidHoursAgo": 3 }
+    },
+    {
+      "username": "bisi_adeyemi", "name": "Bisi Adeyemi", "email": "bisi.adeyemi@contripay.test", "phone": "+2348000000004",
+      "order": 4,
+      "bankAccount": { "accountNumber": "0000000004", "bankName": "Demo Bank (Test)", "bankCode": "000", "accountName": "BISI ADEYEMI" },
+      "round1Contribution": { "status": "pending" }
+    }
+  ]
+}

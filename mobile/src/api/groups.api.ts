@@ -144,9 +144,11 @@ export const createGroup = async (payload: {
   contributionAmount: number;
   frequency: "daily" | "weekly" | "monthly";
   startDate: string;
+  /** Usernames to add at creation. The backend requires the field; others can join by invite. */
+  members?: string[];
 }) => {
-  const { data } = await api.post("/groups", payload);
-  return data;
+  const { data } = await api.post("/groups", { members: [], ...payload });
+  return data as { success: boolean; message: string; group: GroupDetail };
 };
 
 /**

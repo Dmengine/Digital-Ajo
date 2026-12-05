@@ -3,7 +3,7 @@ import { Alert, Linking, Pressable, ScrollView, Text, View } from "react-native"
 import Constants from "expo-constants";
 import { register } from "../api/auth.api";
 import { extractApiMessage } from "../api/client";
-import { Card, ErrorText, Eyebrow, Field, NonCustodialNotice, PrimaryButton, Screen, Subtitle, Title } from "../components/Ui";
+import { Card, ErrorText, Eyebrow, Field, NonCustodialNotice, PrimaryButton, Screen, Subtitle, Title } from "../components/Legacy";
 import { useAuth } from "../store/AuthContext";
 import { colors } from "../theme/colors";
 

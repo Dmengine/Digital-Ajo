@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import Landing from "./pages/Landing";
@@ -12,9 +13,20 @@ import Join from "./pages/Join";
 import Profile from "./pages/Profile";
 import Privacy from "./pages/Privacy";
 
+// Dev-only component preview; tree-shaken out of production builds.
+const UiPreview = import.meta.env.DEV ? lazy(() => import("./dev/UiPreview")) : null;
+
 export default function App() {
+  const location = useLocation();
+  if (UiPreview && location.pathname === "/dev/ui") {
+    return (
+      <Suspense fallback={null}>
+        <UiPreview />
+      </Suspense>
+    );
+  }
   return (
-    <div className="min-h-screen bg-[#111417]">
+    <div className="min-h-screen bg-paper">
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-6">
         <Routes>
@@ -35,7 +47,7 @@ export default function App() {
           <Route
             path="*"
             element={
-              <div className="py-16 text-center text-[#cdc2d7]">
+              <div className="py-16 text-center text-ink-2">
                 Page not found.
               </div>
             }

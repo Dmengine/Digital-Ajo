@@ -21,20 +21,20 @@ function Card({
   children?: React.ReactNode;
   accent?: "primary" | "secondary";
 }) {
-  const iconBg = accent === "secondary" ? "bg-[#40e56c]/10 text-[#40e56c]" : "bg-[#d6baff]/10 text-[#d6baff]";
+  const iconBg = accent === "secondary" ? "bg-ok/10 text-ok" : "bg-indigo-text/10 text-indigo-text";
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="rounded-lg border border-[#4b4454]/30 bg-[#1d2023] p-6 shadow-lg"
+      className="rounded-lg border border-line/30 bg-card p-6 shadow-lg"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest font-semibold text-[#cdc2d7]">{title}</div>
+          <div className="text-xs uppercase tracking-widest font-semibold text-ink-2">{title}</div>
           {value ? (
-            <div className="mt-3 font-headline text-3xl font-extrabold text-[#e1e2e7]">
+            <div className="mt-3 font-headline text-3xl font-extrabold text-ink">
               {value}
             </div>
           ) : null}
@@ -67,15 +67,15 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       {/* Welcome Header */}
-      <section className="relative rounded-lg border border-[#d6baff]/20 bg-linear-to-br from-[#d6baff]/10 via-[#ab73ff]/5 to-[#111417] p-8 shadow-lg overflow-hidden">
-        <div className="absolute -top-12 -left-12 w-48 h-48 bg-[#ab73ff]/10 blur-[60px] rounded-full"></div>
+      <section className="relative rounded-lg border border-indigo-text/20 bg-linear-to-br from-indigo-text/10 via-indigo-2/5 to-paper p-8 shadow-lg overflow-hidden">
+        <div className="absolute -top-12 -left-12 w-48 h-48 bg-indigo-2/10 blur-[60px] rounded-full"></div>
         <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-[#cdc2d7] font-semibold">Your ajo groups</div>
-            <h2 className="mt-2 text-4xl font-headline font-extrabold text-[#d6baff] tracking-tight">
+            <div className="text-xs uppercase tracking-[0.2em] text-ink-2 font-semibold">Your ajo groups</div>
+            <h2 className="mt-2 text-4xl font-headline font-extrabold text-indigo-text tracking-tight">
               Good Morning, {user?.name ?? "Member"}
             </h2>
-            <p className="mt-1 text-[#cdc2d7] text-sm">See whose turn it is and what you owe this round.</p>
+            <p className="mt-1 text-ink-2 text-sm">See whose turn it is and what you owe this round.</p>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Dashboard() {
           accent="primary"
         >
           <div className="mt-4 space-y-3">
-            <p className="text-xs text-[#cdc2d7]">
+            <p className="text-xs text-ink-2">
               {basicKycCompleted
                 ? bankConfirmed
                   ? "Details submitted and bank account confirmed. You can create and join groups."
@@ -101,7 +101,7 @@ export default function Dashboard() {
             {!basicKycCompleted && (
               <Link
                 to="/profile"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-linear-to-br from-[#40e56c] to-[#02c953] text-[#003912] font-bold text-sm hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-linear-to-br from-ok to-ok text-white font-bold text-sm hover:opacity-90 transition-opacity"
               >
                 Add details
               </Link>
@@ -113,52 +113,52 @@ export default function Dashboard() {
           <div className="mt-4">
             <Link
               to="/groups/browse"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1d2023] border border-[#968da0]/30 text-[#d6baff] font-bold text-sm hover:bg-[#272a2e] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-ink-3/30 text-indigo-text font-bold text-sm hover:bg-sunk transition-colors"
             >
               Browse Circles
             </Link>
-            <p className="text-xs text-[#cdc2d7] mt-3">Join or create contribution groups.</p>
+            <p className="text-xs text-ink-2 mt-3">Join or create contribution groups.</p>
           </div>
         </Card>
       </div>
 
       {/* Quick Actions */}
-      <section className="rounded-lg border border-[#4b4454]/30 bg-[#1d2023] p-8">
+      <section className="rounded-lg border border-line/30 bg-card p-8">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            <h3 className="font-headline text-xl font-bold text-[#e1e2e7]">Quick Actions</h3>
-            <p className="text-[#cdc2d7] text-sm mt-1">Start your contribution journey in seconds.</p>
+            <h3 className="font-headline text-xl font-bold text-ink">Quick Actions</h3>
+            <p className="text-ink-2 text-sm mt-1">Start your contribution journey in seconds.</p>
           </div>
-          <div className="rounded-lg bg-[#40e56c]/10 p-3 text-[#40e56c]">
+          <div className="rounded-lg bg-ok/10 p-3 text-ok">
             <Zap size={20} />
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             to="/groups/browse"
-            className="group p-5 rounded-lg bg-[#191c1f] border border-[#4b4454]/30 hover:bg-[#272a2e] transition-colors"
+            className="group p-5 rounded-lg bg-sunk border border-line/30 hover:bg-sunk transition-colors"
           >
-            <Users size={20} className="text-[#d6baff] mb-3" />
-            <span className="font-semibold text-[#e1e2e7] text-sm block">Browse Circles</span>
-            <span className="text-xs text-[#cdc2d7] mt-1">Explore and join contribution groups.</span>
+            <Users size={20} className="text-indigo-text mb-3" />
+            <span className="font-semibold text-ink text-sm block">Browse Circles</span>
+            <span className="text-xs text-ink-2 mt-1">Explore and join contribution groups.</span>
           </Link>
 
           <Link
             to="/groups/create"
-            className="group p-5 rounded-lg bg-[#191c1f] border border-[#4b4454]/30 hover:bg-[#272a2e] transition-colors"
+            className="group p-5 rounded-lg bg-sunk border border-line/30 hover:bg-sunk transition-colors"
           >
-            <Plus size={20} className="text-[#d6baff] mb-3" />
-            <span className="font-semibold text-[#e1e2e7] text-sm block">Create Group</span>
-            <span className="text-xs text-[#cdc2d7] mt-1">Start your own contribution circle.</span>
+            <Plus size={20} className="text-indigo-text mb-3" />
+            <span className="font-semibold text-ink text-sm block">Create Group</span>
+            <span className="text-xs text-ink-2 mt-1">Start your own contribution circle.</span>
           </Link>
 
           <Link
             to="/join"
-            className="group p-5 rounded-lg bg-[#191c1f] border border-[#4b4454]/30 hover:bg-[#272a2e] transition-colors"
+            className="group p-5 rounded-lg bg-sunk border border-line/30 hover:bg-sunk transition-colors"
           >
-            <Link2 size={20} className="text-[#40e56c] mb-3" />
-            <span className="font-semibold text-[#e1e2e7] text-sm block">Join with Invite</span>
-            <span className="text-xs text-[#cdc2d7] mt-1">Use an invite code from a group admin.</span>
+            <Link2 size={20} className="text-ok mb-3" />
+            <span className="font-semibold text-ink text-sm block">Join with Invite</span>
+            <span className="text-xs text-ink-2 mt-1">Use an invite code from a group admin.</span>
           </Link>
         </div>
       </section>

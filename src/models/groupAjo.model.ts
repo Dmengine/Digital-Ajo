@@ -8,7 +8,6 @@ const memberSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     order: { type: Number, required: true },
-    /** Payout position: the member with order N receives in round N. */
     hasReceived: { type: Boolean, default: false },
     receivedAt: { type: Date },
   },

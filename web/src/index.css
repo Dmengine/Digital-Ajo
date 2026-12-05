@@ -1,86 +1,291 @@
 @import "tailwindcss";
 
+/*
+ * ContriPay design tokens: copied from the design reference (repo-root index.html).
+ * Identity: adire indigo + marigold on cool paper. Light by default; dark follows the
+ * system setting. [data-theme] on <html> can force either mode.
+ * Keep token names in sync with mobile/src/theme/colors.ts.
+ */
 :root {
-  --surface: #111417;
-  --surface-container: #1d2023;
-  --on-surface: #e1e2e7;
-  --on-surface-variant: #cdc2d7;
-  --primary: #d6baff;
-  --primary-container: #ab73ff;
-  --secondary: #40e56c;
-  --outline: #968da0;
-  --outline-variant: #4b4454;
-  
-  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --headline: 'Manrope', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --paper: #f3f4f8;
+  --card: #ffffff;
+  --sunk: #ebedf4;
+  --line: #e1e4ee;
+  --line-soft: #eceef4;
+  --ink: #141a33;
+  --ink-2: #565e7c;
+  --ink-3: #8d93ab;
+  --indigo: #1e2a6e;
+  --indigo-2: #2d3c9a;
+  --indigo-soft: #e6e9fa;
+  --on-indigo: #ffffff;
+  --indigo-text: #2d3c9a;
+  --gold: #f2b33d;
+  --gold-soft: #fff3d6;
+  --on-gold: #3a2600;
+  --gold-text: #8a5a00;
+  --ok: #11845a;
+  --ok-soft: #dff4ea;
+  --wait: #a86200;
+  --wait-soft: #fff0d4;
+  --bad: #bf3b2b;
+  --bad-soft: #fce6e2;
+  --dim: rgba(14, 17, 34, 0.5);
+  --shadow: 0 1px 2px rgba(20, 26, 51, 0.05), 0 8px 24px -12px rgba(20, 26, 51, 0.18);
+  --shadow-lg: 0 30px 60px -24px rgba(20, 26, 51, 0.35);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
 
-  font: 16px/145% var(--sans);
-  letter-spacing: 0.16px;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1020;
+    --card: #161a30;
+    --sunk: #1e2340;
+    --line: #272d4d;
+    --line-soft: #20253f;
+    --ink: #eef0f8;
+    --ink-2: #a8aec8;
+    --ink-3: #6f7699;
+    --indigo: #2a3790;
+    --indigo-2: #8e9bf2;
+    --indigo-soft: #232a55;
+    --indigo-text: #aeb8ff;
+    --gold-soft: #3a2e14;
+    --gold-text: #f2b33d;
+    --ok: #3dd68c;
+    --ok-soft: #123326;
+    --wait: #f2b33d;
+    --wait-soft: #33280f;
+    --bad: #ff8a78;
+    --bad-soft: #3a1c18;
+    --dim: rgba(0, 0, 0, 0.6);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0d1020;
+  --card: #161a30;
+  --sunk: #1e2340;
+  --line: #272d4d;
+  --line-soft: #20253f;
+  --ink: #eef0f8;
+  --ink-2: #a8aec8;
+  --ink-3: #6f7699;
+  --indigo: #2a3790;
+  --indigo-2: #8e9bf2;
+  --indigo-soft: #232a55;
+  --indigo-text: #aeb8ff;
+  --gold-soft: #3a2e14;
+  --gold-text: #f2b33d;
+  --ok: #3dd68c;
+  --ok-soft: #123326;
+  --wait: #f2b33d;
+  --wait-soft: #33280f;
+  --bad: #ff8a78;
+  --bad-soft: #3a1c18;
+  --dim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
-  color: var(--on-surface);
-  background: var(--surface);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  width: 100%;
-  max-width: 1126px;
-  margin: 0 auto;
-  text-align: left;
-  border-inline: none;
-  min-height: 100svh;
-  display: block;
-  padding: 16px;
+/* Expose the tokens to Tailwind: bg-card, text-ink-2, border-line, bg-ok-soft, ... */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-indigo: var(--indigo);
+  --color-indigo-2: var(--indigo-2);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-on-indigo: var(--on-indigo);
+  --color-indigo-text: var(--indigo-text);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
+  --color-gold-text: var(--gold-text);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-wait: var(--wait);
+  --color-wait-soft: var(--wait-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--shadow-lg);
 }
 
-body {
-  margin: 0;
-}
+/* Base element styles live in a layer so Tailwind utilities (text-*, bg-*) can override them. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+  html,
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  #root {
+    min-height: 100svh;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--indigo-2);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--indigo-text);
   }
 }
-h2 {
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- type (matches the design classes) ---------- */
+.t-xl {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.8px;
+  margin: 0;
+  text-wrap: balance;
+}
+.t-l {
+  font-family: var(--display);
+  font-weight: 700;
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+  line-height: 30px;
+  letter-spacing: -0.5px;
   margin: 0;
 }
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.t-m {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.t-s {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+  margin: 0;
+}
+.amt {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.amt-xl {
+  font-size: 40px;
+}
+.amt-l {
+  font-size: 32px;
+}
+.amt-m {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.amt .k {
+  font-size: 0.55em;
+  letter-spacing: 0;
+  vertical-align: 0.45em;
+  margin-right: 2px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.body {
+  font-size: 14px;
+  line-height: 21px;
+}
+.sm {
+  font-size: 13px;
+  line-height: 18px;
+}
+.xs {
+  font-size: 12px;
+  line-height: 16px;
+}
+.c2 {
+  color: var(--ink-2);
+}
+.c3 {
+  color: var(--ink-3);
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- adire surface: indigo with a resist-dye pattern. Money moments only. ---------- */
+.adire {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--indigo);
+  color: var(--on-indigo);
+}
+.adire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.6'%3E%3Ccircle cx='14' cy='14' r='9'/%3E%3Ccircle cx='14' cy='14' r='4'/%3E%3Ccircle cx='42' cy='42' r='9'/%3E%3Ccircle cx='42' cy='42' r='4'/%3E%3Cpath d='M34 8h16M34 14h16M34 20h16M6 34h16M6 40h16M6 46h16' stroke-linecap='round' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(115deg, transparent 25%, #000 85%);
+  mask-image: linear-gradient(115deg, transparent 25%, #000 85%);
+}
+.adire > * {
+  position: relative;
+}
+.adire .sub {
+  color: rgba(255, 255, 255, 0.74);
+}
+.adire .chip {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

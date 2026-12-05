@@ -35,35 +35,35 @@ export default function Privacy() {
       </div>
 
       <header className="space-y-2">
-        <h1 className="font-headline text-3xl font-extrabold text-[#d6baff]">Privacy notice</h1>
-        <p className="text-[#cdc2d7]">
+        <h1 className="font-headline text-3xl font-extrabold text-indigo-text">Privacy notice</h1>
+        <p className="text-ink-2">
           ContriPay helps ajo groups coordinate contributions. ContriPay does not hold your money. Contributions are
           paid directly between group members. This page explains what personal data we collect and why.
         </p>
       </header>
 
       <section className="space-y-3">
-        <h2 className="font-headline text-xl font-bold text-[#e1e2e7]">What we collect and why</h2>
-        <div className="overflow-hidden rounded-lg border border-[#4b4454]/30">
+        <h2 className="font-headline text-xl font-bold text-ink">What we collect and why</h2>
+        <div className="overflow-hidden rounded-lg border border-line/30">
           {collected.map((row) => (
-            <div key={row.what} className="grid gap-1 border-b border-[#4b4454]/30 bg-[#1d2023] p-4 last:border-b-0 sm:grid-cols-3 sm:gap-4">
-              <div className="font-semibold text-[#e1e2e7]">{row.what}</div>
-              <div className="text-sm text-[#cdc2d7] sm:col-span-2">{row.why}</div>
+            <div key={row.what} className="grid gap-1 border-b border-line/30 bg-card p-4 last:border-b-0 sm:grid-cols-3 sm:gap-4">
+              <div className="font-semibold text-ink">{row.what}</div>
+              <div className="text-sm text-ink-2 sm:col-span-2">{row.why}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="space-y-2 text-sm text-[#cdc2d7]">
-        <h2 className="font-headline text-xl font-bold text-[#e1e2e7]">What we don't collect</h2>
+      <section className="space-y-2 text-sm text-ink-2">
+        <h2 className="font-headline text-xl font-bold text-ink">What we don't collect</h2>
         <p>
           We do not collect card details, and we do not receive, hold or transfer contributions. Your date of birth and
           residential address are requested during sign-up checks but are not currently stored.
         </p>
       </section>
 
-      <section className="space-y-2 text-sm text-[#cdc2d7]">
-        <h2 className="font-headline text-xl font-bold text-[#e1e2e7]">Who we share it with</h2>
+      <section className="space-y-2 text-sm text-ink-2">
+        <h2 className="font-headline text-xl font-bold text-ink">Who we share it with</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Members of groups you belong to (name, username, payout bank details, payment status).</li>
           <li>Paystack, to confirm your bank account holder name.</li>
@@ -72,16 +72,16 @@ export default function Privacy() {
         </ul>
       </section>
 
-      <section className="space-y-2 text-sm text-[#cdc2d7]">
-        <h2 className="font-headline text-xl font-bold text-[#e1e2e7]">Your rights</h2>
+      <section className="space-y-2 text-sm text-ink-2">
+        <h2 className="font-headline text-xl font-bold text-ink">Your rights</h2>
         <p>
           You can ask to access, correct or delete your personal data, or withdraw consent, by contacting us.
           {/* TODO(owner): add contact email / DPO details, retention periods and lawful basis per data item. */}
         </p>
       </section>
 
-      <p className="text-sm text-[#968da0]">
-        <Link to="/register" className="text-[#40e56c] font-bold hover:underline">
+      <p className="text-sm text-ink-3">
+        <Link to="/register" className="text-ok font-bold hover:underline">
           Back to sign up
         </Link>
       </p>
