@@ -184,6 +184,7 @@ describe("round lifecycle (non-custodial)", () => {
     expect(undone.status).toBe("unpaid");
     expect(undone.confirmedAt).toBeUndefined();
     expect(undone.confirmedBy).toBeUndefined();
+    expect(undone.statusHistory.map((h) => h.status)).toEqual(["confirmed", "unpaid"])
     expect(vi.mocked(notify).mock.calls.some(([uid]) => uid === id(b))).toBe(true);
 
     await expect(unconfirmContribution(id(group), id(admin), id(b))).rejects.toMatchObject({ statusCode: 400 });

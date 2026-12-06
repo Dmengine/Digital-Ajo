@@ -149,6 +149,8 @@ export type RoundPayment = {
   confirmedAt: string | null;
   unconfirmedAt: string | null;
   payerReference: string | null;
+  receipt: string | null;
+  history: {status: string; role: string, at: string}[]
 };
 
 export type CurrentRound = {
@@ -192,8 +194,8 @@ export async function getCurrentRound(id: string): Promise<CurrentRoundResponse>
 }
 
 /** Member: "I've sent my payment". Notifies the admin; does NOT count as paid. */
-export async function markRoundSent(id: string, reference?: string): Promise<{ success: boolean; message: string }> {
-  const { data } = await api.post(`/groups/${id}/rounds/current/mark-paid`, { reference: reference?.trim() || undefined });
+export async function markRoundSent(id: string, reference?: string, receiptImage?: string): Promise<{ success: boolean; message: string }> {
+  const { data } = await api.post(`/groups/${id}/rounds/current/mark-paid`, { reference: reference?.trim() || undefined, receiptImage });
   return data;
 }
 
