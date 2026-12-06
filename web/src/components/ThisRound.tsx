@@ -41,6 +41,7 @@ const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : 
 export function ThisRound({ groupId }: { groupId: string }) {
   const queryClient = useQueryClient();
   const [reference, setReference] = useState("");
+  const [receipt, setReceipt] = useState<string>();
   const [copied, setCopied] = useState(false);
 
   const roundQ = useQuery({
@@ -55,7 +56,7 @@ export function ThisRound({ groupId }: { groupId: string }) {
   };
 
   const sentMut = useMutation({
-    mutationFn: () => markRoundSent(groupId, reference),
+    mutationFn: () => markRoundSent(groupId, reference, receipt),
     onSuccess: () => {
       setReference("");
       invalidate();
@@ -214,6 +215,14 @@ export function ThisRound({ groupId }: { groupId: string }) {
                   placeholder="Transfer reference (optional)"
                   className="w-full rounded-lg border border-line/30 bg-sunk px-4 py-2 text-sm text-ink placeholder:text-ink-3 outline-none focus:ring-2 focus:ring-indigo-text/40"
                 />
+                <input
+                  type="file"
+                  onChange={(e) => {
+                    const reader = new FileReader()
+                    reader.onload = () => setReceipt(String(reader.result));
+                    reader.readAsDataURL(e.target.files![0]);
+                  }} 
+                />
                 <button
                   type="submit"
                   disabled={sentMut.isPending}
@@ -247,6 +256,10 @@ export function ThisRound({ groupId }: { groupId: string }) {
                     {p.markedPaidAt ? ` · says sent ${fmtDate(p.markedPaidAt)}` : ""}
                     {p.payerReference ? ` · ref ${p.payerReference}` : ""}
                     {p.confirmedAt ? ` · confirmed ${fmtDate(p.confirmedAt)}` : ""}
+                    <div className="text-xs text-ink-3">
+                    {p.history.map((h) => `${h.status} by ${h.role} ${fmtDate(h.at)}`).join(" ->")}
+                  </div>
+                  {p.receipt ? <img src={p.receipt} alt="Receipt" className="mt-2 h-28 rounded" /> : null}
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
