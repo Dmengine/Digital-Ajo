@@ -236,7 +236,7 @@ async function loadActiveRoundAsAdmin(groupId: string, adminId: string, payerId:
  * Member reports they have sent their transfer. This only notifies the admin and shows
  * "awaiting admin confirmation"; it does NOT count as paid.
  */
-export async function markContributionSent(groupId: string, payerId: string, payerReference?: string, now = new Date()) {
+export async function markContributionSent(groupId: string, payerId: string, payerReference?: string, now = new Date(), receiptImage?: string) {
   const { group, recipient } = await loadActiveRound(groupId, payerId);
   if (recipient.user.toString() === payerId) {
     throw new HttpError(400, "You are receiving this round, so you don't pay into it");
@@ -246,10 +246,12 @@ export async function markContributionSent(groupId: string, payerId: string, pay
   const unset: Record<string, unknown> = {};
   if (payerReference?.trim()) set.payerReference = payerReference.trim();
   else unset.payerReference = "";
+  if(receiptImage) set.receipt = receiptImage;
+  const history = { statusHistory: { status: "marked_paid", by: payerId, role: "member", at: now}}
 
   const updated = await ContributionModel.findOneAndUpdate(
     { groupAjo: group._id, cycle: group.currentRound, user: payerId, status: { $in: ["pending", "unpaid", "defaulted"] } },
-    Object.keys(unset).length ? { $set: set, $unset: unset } : { $set: set },
+    Object.keys(unset).length ? { $set: set, $unset: unset, $push: history } : { $set: set, $push: history },
     { new: true }
   );
   if (!updated) {
@@ -270,12 +272,12 @@ export async function markContributionSent(groupId: string, payerId: string, pay
 }
 
 /** Only the group admin can record a member's contribution as paid. */
-export async function confirmContribution(groupId: string, adminId: string, payerId: string, now = new Date()) {
+export async function confirmContribution(groupId: string, adminId: string, payerId: string, now = new Date(), ) {
   const { group } = await loadActiveRoundAsAdmin(groupId, adminId, payerId, "confirm payments");
 
   const updated = await ContributionModel.findOneAndUpdate(
     { groupAjo: group._id, cycle: group.currentRound, user: payerId, status: { $ne: "confirmed" } },
-    { $set: { status: "confirmed", confirmedAt: now, confirmedBy: adminId, note: "Confirmed by group admin" }, $unset: { unconfirmedAt: "" } },
+    { $set: { status: "confirmed", confirmedAt: now, confirmedBy: adminId, note: "Confirmed by group admin" }, $unset: { unconfirmedAt: "" }, $push: {statusHistory: {status: "confirmed", by: adminId, role: "admin, at: now"}} },
     { new: true }
   );
   if (!updated) {
@@ -300,6 +302,7 @@ export async function unconfirmContribution(groupId: string, adminId: string, pa
     {
       $set: { status: "unpaid", unconfirmedAt: now, note: "Admin removed the confirmation" },
       $unset: { confirmedAt: "", confirmedBy: "", markedPaidAt: "" },
+      $push: {statusHistory: {status: "unpaid", by: adminId, role: "admin", at: now}},
     },
     { new: true }
   );
@@ -348,6 +351,8 @@ export async function getCurrentRound(groupId: string, viewerId: string) {
       confirmedAt: c.confirmedAt ?? null,
       unconfirmedAt: c.unconfirmedAt ?? null,
       payerReference: c.payerReference ?? null,
+      receipt: c.receipt ?? null,
+      history: c.statusHistory ?? [],
     };
   });
 

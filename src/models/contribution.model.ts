@@ -25,6 +25,8 @@ const contributionSchema = new mongoose.Schema(
     unconfirmedAt: { type: Date },
     defaultedAt: { type: Date },
     note: { type: String, trim: true, maxlength: 500 },
+    receipt: String,
+    statusHistory: [{ status: String, by: String, role: String, at: Date}]
   },
   { timestamps: true }
 );
