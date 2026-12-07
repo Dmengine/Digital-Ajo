@@ -24,4 +24,7 @@ export const addGroupMemberSchema = Joi.object({
 
 export const markPaidSchema = Joi.object({
   reference: Joi.string().trim().max(120).allow("").optional(),
+  receiptImage: Joi.string()
+    .pattern(/^data:image\/(png|jpeg|webp);base64,/)
+    .messages({ "string.pattern.base": "Receipt must be a png, jpeg or webp image"})
 });
