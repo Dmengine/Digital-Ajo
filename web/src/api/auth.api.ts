@@ -1,5 +1,5 @@
-import { api } from "./client";
-import type { PublicUser } from "../store/authStore";
+import {api} from "./client";
+import type {PublicUser} from "../store/authStore";
 
 export type RegisterBody = {
   name: string;
