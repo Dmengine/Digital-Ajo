@@ -450,7 +450,7 @@ export const getCurrentRoundHandler = asyncHandler(async (req: Request, res: Res
 
 export const markRoundSent = asyncHandler(async (req: Request, res: Response) => {
   const { reference } = req.body as { reference?: string };
-  const contribution = await markContributionSent(req.params.id, (req as any).userId as string, reference);
+  const contribution = await markContributionSent(req.params.id, (req as any).userId as string, reference, new Date(), req.body.receiptImage);
   res.status(200).json({ success: true, message: "The admin has been notified. Awaiting admin confirmation.", contribution });
 });
 
